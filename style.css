@@ -1,0 +1,748 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+/* Estilo do Corpo: Fundo e Centralização */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  /* Fundo com gradiente preto, vermelho e branco */
+  background: linear-gradient(
+    173deg,
+    rgb(0, 0, 0) 0%,        /* Preto quase opaco */
+    rgba(255, 0, 0, 0.842) 80%,      /* Vermelho translúcido */
+    rgb(255, 255, 255) 115%  /* Branco bem suave */
+  );
+  padding-top: 80px; /* Espaço para o cabeçalho fixo */
+}
+
+/* --- Estilos Comuns para Pop-ups (Telas) --- */
+.popup-container {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 15px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 100;
+}
+
+.popup-container.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Caixa de Conteúdo Comum (Quiz Box) */
+.quiz-box {
+  background-color: #000000;
+  color: #ffffff;
+  border: 4px solid #ff0000;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(255, 0, 0, 0.3);
+  padding: 30px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  transform: scale(0.95);
+  transition: transform 0.4s ease;
+}
+
+.popup-container.active .quiz-box {
+    transform: scale(1);
+}
+
+/* --- Cabeçalho e Navegação --- */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #1a1a1a;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    z-index: 200;
+}
+
+.main-header .nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.main-header .nav-link:hover {
+    background-color: rgba(255, 0, 0, 0.2);
+}
+
+.main-header .nav-link.active {
+    background-color: #ff0000;
+    color: #000000;
+    font-weight: 700;
+}
+
+/* Área do Usuário (Login/Sair) */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-name {
+    color: #FFC0CB; /* Cor suave para o nome */
+    font-weight: 600;
+}
+
+.nav-btn {
+    background-color: #ff0000;
+    color: #000000;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: opacity 0.3s ease;
+}
+
+.nav-btn:hover {
+    opacity: 0.8;
+}
+
+/* --- Mensagens de Status (Login/Logout) --- */
+.status-message {
+    position: fixed;
+    top: 65px; /* Abaixo do header */
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    z-index: 150;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.status-message.success {
+    background-color: #1a641a; /* Verde escuro */
+    color: #e9f5e9;
+    border: 1px solid #3c763d;
+}
+
+.status-message.error {
+    background-color: #9c2e2e; /* Vermelho escuro */
+    color: #ffe0e0;
+    border: 1px solid #d9534f;
+}
+
+/* --- Estilos da TELA HOME --- */
+.home-title {
+    font-size: 2.5rem;
+    color: #ff0000;
+    margin-bottom: 15px;
+}
+
+.home-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #cccccc;
+}
+
+.play-quiz-btn {
+    background-color: #ff0000;
+    color: #000000;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;
+}
+
+.play-quiz-btn:hover {
+    background-color: #e60000;
+}
+
+/* --- Estilos da TELA DE CONFIGURAÇÃO --- */
+.config-title {
+    font-size: 2rem;
+    color: #ff0000;
+    margin-bottom: 25px;
+}
+
+.config-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px dashed #333333;
+    border-radius: 8px;
+}
+
+.config-section h3 {
+    margin-bottom: 15px;
+    color: #cccccc;
+    font-size: 1.2rem;
+}
+
+.category-options, .num-questions-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.category-option, .num-questions-option {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: 2px solid #555555;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    font-weight: 600;
+}
+
+.category-option.active, .num-questions-option.active {
+    background-color: #ff0000;
+    border-color: #ff0000;
+    color: #000000;
+}
+
+.category-option:hover, .num-questions-option:hover {
+    border-color: #ff0000;
+}
+
+.start-quiz-btn {
+    background-color: #00cc00; /* Verde para destacar o início */
+    color: #000000;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.start-quiz-btn:hover {
+    background-color: #00b300;
+}
+
+/* --- Estilos da TELA DE ESTUDO --- */
+.study-title {
+    font-size: 2rem;
+    color: #ff0000;
+    margin-bottom: 20px;
+}
+
+.study-content p {
+    color: #cccccc;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.study-content h3 {
+    color: #ff0000;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.study-subcategories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+    padding: 15px 0;
+}
+
+/* Estilo base dos botões de subcategoria */
+.study-subcategories button, .start-quiz-from-study-btn {
+    padding: 10px 20px;
+    background: #1a1a1a; /* Fundo mais escuro que a caixa */
+    color: #FFFFFF; /* Texto branco */
+    border: 2px solid #FF0000; /* Borda vermelha de destaque */
+    border-radius: 8px; /* Cantos levemente arredondados */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.study-subcategories button:hover, .start-quiz-from-study-btn:hover {
+    background: #FF0000; /* Fundo vermelho vibrante */
+    color: #000000; /* Texto preto */
+    border-color: #000000; 
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 10px rgba(255, 0, 0, 0.4); 
+}
+
+.start-quiz-from-study-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* --- Estilos da TELA DO QUIZ --- */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #ff0000;
+    padding-bottom: 10px;
+}
+
+.quiz-title {
+    color: #ff0000;
+    font-size: 1.5rem;
+}
+
+.quiz-timer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #ff0000;
+    color: #000000;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.question-text {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    text-align: left;
+    color: #ffffff;
+}
+
+.answer-options {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 25px 0;
+}
+
+.answer-options li {
+    background-color: #1a1a1a;
+    border: 2px solid #555555;
+    color: #ffffff;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    font-weight: 500;
+}
+
+.answer-options li:hover {
+    background-color: #333333;
+    border-color: #ff0000;
+}
+
+/* Cores de resposta */
+.answer-options li.correct {
+    background-color: #00cc00;
+    border-color: #008000;
+    color: #000000;
+    pointer-events: none;
+    font-weight: 700;
+    animation: correct-answer 0.5s ease;
+}
+
+.answer-options li.incorrect {
+    background-color: #cc0000;
+    border-color: #800000;
+    color: #ffffff;
+    pointer-events: none;
+    font-weight: 700;
+    animation: incorrect-answer 0.5s ease;
+}
+
+@keyframes correct-answer {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+@keyframes incorrect-answer {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #333333;
+    padding-top: 15px;
+}
+
+.question-status {
+    color: #cccccc;
+    font-size: 0.9rem;
+}
+.question-status b {
+    color: #ff0000;
+}
+
+.next-question-btn {
+    background-color: #ff0000;
+    color: #000000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: opacity 0.3s ease;
+}
+.next-question-btn:hover {
+    opacity: 0.8;
+}
+
+
+/* --- Estilos da TELA DE RESULTADO --- */
+.result-img {
+    max-width: 150px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    border: 3px solid #ff0000;
+}
+
+.result-title {
+    color: #ff0000;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.result-message {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #cccccc;
+}
+
+.result-stats p {
+    font-size: 1rem;
+    margin: 5px 0;
+    color: #ffffff;
+}
+
+.result-stats span {
+    font-weight: 700;
+    color: #ff0000;
+}
+.result-stats p:nth-child(1) span { /* Acertos */
+    color: #00cc00;
+}
+.result-stats p:nth-child(2) span { /* Erros */
+    color: #cc0000;
+}
+
+
+.try-again-btn {
+    background-color: #ff0000;
+    color: #000000;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 30px;
+}
+.try-again-btn:hover {
+    background-color: #e60000;
+}
+
+/* --- Estilos da TELA DE AUTENTICAÇÃO (login.php) --- */
+
+.auth-wrapper {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.auth-box {
+    max-width: 450px; /* Mais estreito para formulários */
+}
+
+.auth-main-title {
+    font-size: 2.2rem;
+    color: #ff0000;
+    margin-bottom: 20px;
+}
+
+.auth-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    border: 1px solid #555555;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.auth-toggle-btn {
+    flex-grow: 1;
+    padding: 12px 20px;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.auth-toggle-btn:hover {
+    background: #333333;
+}
+
+.auth-toggle-btn.active {
+    background: #ff0000;
+    color: #000000;
+    font-weight: 700;
+}
+
+/* Formulários de Login/Cadastro */
+.auth-form {
+    display: none; /* Esconde por padrão */
+    animation: fadeIn 0.5s ease;
+}
+
+.auth-form.active {
+    display: block; /* Ativa o formulário selecionado */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-title {
+    color: #cccccc;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+}
+
+.auth-form .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ff0000;
+    border-radius: 5px;
+    background: #1a1a1a;
+    color: #ffffff;
+    font-size: 1rem;
+}
+.auth-form input::placeholder {
+    color: #999999;
+}
+
+.auth-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #ff0000;
+    color: #000000;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 15px;
+}
+.auth-submit-btn:hover {
+    background: #e60000;
+}
+
+/* --- Responsividade Geral --- */
+@media (max-width: 624px) {
+  body {
+      padding-top: 100px; 
+  }
+  .main-header {
+      flex-wrap: wrap; /* Permite quebrar em telas menores */
+      justify-content: center;
+      padding: 10px 5px; 
+      gap: 5px; 
+  }
+  .main-header .nav-link {
+      font-size: 0.8rem; 
+      padding: 5px 8px; 
+  }
+  .user-area {
+      width: 100%;
+      justify-content: space-around;
+      margin-top: 5px;
+  }
+
+  .quiz-box {
+    max-width: 95%; 
+    padding: 20px; 
+  }
+
+  .question-text {
+    font-size: 1.2rem;
+  }
+  
+  .auth-main-title {
+    font-size: 1.8rem;
+  }
+  .status-message {
+    top: 90px;
+    font-size: 0.85rem;
+  }
+}
+/* --- Estilos Comuns para o Wrapper e Box --- */
+/* (Baseado no snippet do seu body, garantindo o posicionamento) */
+.auth-wrapper {
+    /* Centraliza a caixa no centro da tela */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    /* Ajuste para não conflitar com o body que tem min-height: 100vh */
+    height: 100%; 
+}
+
+.auth-box {
+    /* Configura o box para organizar seus filhos verticalmente */
+    display: flex; 
+    flex-direction: column;
+    
+    /* Centraliza o conteúdo (mensagens, header, formulários) */
+    align-items: center; 
+    
+    width: 400px; /* Largura padrão */
+    max-width: 95%; /* Garante que não ultrapasse a tela em dispositivos pequenos */
+    padding: 30px;
+    background: #111111;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.auth-title {
+    color: #cccccc;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+}
+
+/* --- Estilos para o Cabeçalho de Autenticação (Botões de Troca) --- */
+
+.auth-header {
+    /* Faz os botões ficarem lado a lado e ocuparem a largura total do .auth-box */
+    display: flex;
+    justify-content: space-between;
+    width: 100%; 
+    margin-bottom: 25px;
+    border: 1px solid #333333;
+    border-radius: 5px;
+    overflow: hidden; /* Importante para o border-radius */
+}
+
+.auth-toggle {
+    flex-grow: 1; /* Permite que cada botão ocupe metade da largura */
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: #cccccc;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-toggle.active {
+    background: #ff0000; /* Cor ativa (vermelho) */
+    color: #000000;
+}
+
+.auth-toggle:hover:not(.active) {
+    background: #222222;
+}
+
+/* --- Estilos para Formulários e Inputs --- */
+.auth-form {
+    width: 100%;
+    /* Inicialmente, ambos os formulários ficam no mesmo local, mas apenas um é visível via JS */
+    /* Você pode precisar de absolute/relative se os formulários estiverem quebrando a caixa. 
+       Se for o caso, me avise. Por enquanto, farei o básico: */
+}
+/* Estilos para o botão principal de submissão (já deve estar no seu CSS) */
+/*
+.auth-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #ff0000;
+    ...
+}
+*/
+
+/* --- ESTILOS PARA MENSAGENS DE STATUS --- */
+
+.status-message {
+    width: 100%; /* Ocupa a largura total */
+    padding: 10px 15px;
+    margin: 0 0 20px 0;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    box-sizing: border-box; /* IMPORTANTE: Garante que padding não aumente a largura */
+}
+
+.status-message.success {
+    background-color: #1a4d1a; 
+    color: #ccffcc; 
+    border: 1px solid #3c763d;
+}
+
+.status-message.error {
+    background-color: #4d1a1a; 
+    color: #ffcccc; 
+    border: 1px solid #a94442;
+}
